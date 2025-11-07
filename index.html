@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berdeesha's Babysitter Payroll</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Login Section -->
+  <div id="login-section" class="login-card">
+    <img src="logo.jpg" alt="Berdeesha Logo" class="logo">
+    <h2>Welcome Back Princess Berdeesha</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="login-error"></p>
+  </div>
+
+  <!-- Payroll Section -->
+  <div id="payroll-section" class="card" style="display:none;">
+    <div class="dashboard-header">
+      <img src="logo.jpg" alt="Berdeesha Logo" class="logo-dashboard">
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <h2>Berdeesha Babysitter Payroll</h2>
+    <p>Hourly Rate: K<span id="rate">3.50</span></p>
+
+    <div class="inputs">
+      <input type="date" id="date">
+      <input type="number" id="hours" placeholder="Enter hours worked" min="0" step="0.5">
+      <button onclick="addEntry()">Add Hours</button>
+    </div>
+
+    <table id="records">
+      <thead>
+        <tr>
+          <th>Day #</th>
+          <th>Date</th>
+          <th>Hours Worked</th>
+          <th>Daily Pay (K)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Total Fortnight Pay: K<span id="total">0.00</span></h3>
+    <button id="payBtn" onclick="payNow()">Pay</button>
+    <button class="clear-all" onclick="clearAll()">Clear All Records</button>
+    <button class="history-btn" onclick="showHistory()">View History</button>
+
+    <!-- History Section -->
+    <div id="history-section" style="display:none; margin-top:20px;">
+      <h3>Payment History</h3>
+      <label>From: <input type="date" id="historyStart"></label>
+      <label>To: <input type="date" id="historyEnd"></label>
+      <button onclick="filterHistory()">Filter</button>
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Payment #</th>
+            <th>Date</th>
+            <th>Total Hours</th>
+            <th>Total Pay (K)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button onclick="closeHistory()">Close History</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
